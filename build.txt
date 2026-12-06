@@ -1,0 +1,3 @@
+displayName = MalevolenShrine
+author = RamenThukuna
+version = 1.0-B
