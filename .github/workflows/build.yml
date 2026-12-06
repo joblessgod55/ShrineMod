@@ -24,21 +24,21 @@ jobs:
           mkdir -p ~/tModLoader
           gh release download --repo tModLoader/tModLoader --pattern "tModLoader.zip" --dir /tmp
           unzip -q /tmp/tModLoader.zip -d ~/tModLoader
-          chmod +x ~/tModLoader/start-tModLoaderServer.sh
 
       - name: Prepare ModSources
         run: |
           mkdir -p ~/.local/share/Terraria/tModLoader/ModSources/MalevolenShrine
-          find ~/tModLoader -name "*.targets" -exec cp {} ~/.local/share/Terraria/tModLoader/ModSources/ \;
           cp -r * ~/.local/share/Terraria/tModLoader/ModSources/MalevolenShrine/
+          sed -i 's|\.\.\\tModLoader\.targets|/home/runner/tModLoader/tModLoader.targets|g' ~/.local/share/Terraria/tModLoader/ModSources/MalevolenShrine/*.csproj
 
       - name: Build Mod
         run: |
           cd ~/tModLoader
-          dotnet tModLoader.dll -build MalevolenShrine -eac ~/.local/share/Terraria/tModLoader/ModSources/MalevolenShrine
+          dotnet tModLoader.dll -build MalevolenShrine
 
       - name: Upload Compiled .tmod
         uses: actions/upload-artifact@v4
         with:
           name: MalevolenShrine-Compiled
           path: ~/.local/share/Terraria/tModLoader/Mods/MalevolenShrine.tmod
+
