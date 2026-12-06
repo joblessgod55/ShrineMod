@@ -1,0 +1,42 @@
+name: Build tModLoader Mod
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Mod Source
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Download Latest tModLoader
+        run: |
+          mkdir -p ~/tModLoader
+          DOWNLOAD_URL=$(curl -s https://github.com | grep "browser_download_url.*tModLoader.zip" | cut -d '"' -f 4)
+          curl -L "$DOWNLOAD_URL" -o tModLoader.zip
+          unzip -q tModLoader.zip -d ~/tModLoader
+          chmod +x ~/tModLoader/start-tModLoaderServer.sh
+
+      - name: Prepare ModSources
+        run: |
+          mkdir -p ~/.local/share/Terraria/tModLoader/ModSources/MalevolenShrine
+          cp -r * ~/.local/share/Terraria/tModLoader/ModSources/MalevolenShrine/
+
+      - name: Build Mod
+        run: |
+          cd ~/tModLoader
+          dotnet tModLoader.dll -build MalevolenShrine -eac ~/.local/share/Terraria/tModLoader/ModSources/MalevolenShrine
+
+      - name: Upload Compiled .tmod
+        uses: actions/upload-artifact@v4
+        with:
+          name: MalevolenShrine-Compiled
+          path: ~/.local/share/Terraria/tModLoader/Mods/MalevolenShrine.tmod
