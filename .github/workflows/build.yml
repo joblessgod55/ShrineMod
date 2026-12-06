@@ -18,16 +18,18 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Download Latest tModLoader
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p ~/tModLoader
-          DOWNLOAD_URL=$(curl -s https://github.com | grep "browser_download_url.*tModLoader.zip" | cut -d '"' -f 4)
-          curl -L "$DOWNLOAD_URL" -o tModLoader.zip
-          unzip -q tModLoader.zip -d ~/tModLoader
+          gh release download --repo tModLoader/tModLoader --pattern "tModLoader.zip" --dir /tmp
+          unzip -q /tmp/tModLoader.zip -d ~/tModLoader
           chmod +x ~/tModLoader/start-tModLoaderServer.sh
 
       - name: Prepare ModSources
         run: |
           mkdir -p ~/.local/share/Terraria/tModLoader/ModSources/MalevolenShrine
+          cp ~/tModLoader/tModLoader.targets ~/.local/share/Terraria/tModLoader/ModSources/
           cp -r * ~/.local/share/Terraria/tModLoader/ModSources/MalevolenShrine/
 
       - name: Build Mod
