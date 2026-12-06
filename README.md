@@ -1,0 +1,2 @@
+# ShrineMod
+nothing
