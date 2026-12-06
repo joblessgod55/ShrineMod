@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 
 namespace ShrineMod.Content.Items
 {
-    public class MalevolentShrine : ModItem
+    public class MalevolenShrine : ModItem
     {
         public override void SetDefaults()
         {
