@@ -4,7 +4,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace ShrineMod.Content.Items
+namespace MalevolenShrine.Content.Items
 {
     public class MalevolenShrine : ModItem
     {
