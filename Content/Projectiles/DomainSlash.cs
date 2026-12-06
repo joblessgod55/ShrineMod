@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace ShrineMod.Content.Projectiles
+namespace MalevolenShrine.Content.Projectiles
 {
     public class DomainSlash : ModProjectile
     {
